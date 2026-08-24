@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tetris</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="game-wrap">
+    <h1 class="title">TETRIS</h1>
+
+    <div class="layout">
+      <!-- Left column: Hold + stats -->
+      <aside class="panel left">
+        <div class="box">
+          <h2>HOLD</h2>
+          <canvas id="hold" width="100" height="100"></canvas>
+        </div>
+
+        <div class="box">
+          <h2>SCORE</h2>
+          <p id="score" class="stat-value">0</p>
+        </div>
+
+        <div class="box">
+          <h2>LINES</h2>
+          <p id="lines" class="stat-value">0</p>
+        </div>
+
+        <div class="box">
+          <h2>LEVEL</h2>
+          <p id="level" class="stat-value">1</p>
+        </div>
+      </aside>
+
+      <!-- Center: board -->
+      <main class="board-wrap">
+        <canvas id="board" width="300" height="600"></canvas>
+
+        <!-- Overlays -->
+        <div id="overlay" class="overlay hidden">
+          <div class="overlay-card">
+            <h2 id="overlay-title">TETRIS</h2>
+            <p id="overlay-text">Press Enter to start</p>
+            <button id="start-btn" class="btn">Start Game</button>
+          </div>
+        </div>
+      </main>
+
+      <!-- Right column: next + controls -->
+      <aside class="panel right">
+        <div class="box">
+          <h2>NEXT</h2>
+          <canvas id="next" width="100" height="260"></canvas>
+        </div>
+
+        <div class="box controls">
+          <h2>CONTROLS</h2>
+          <ul>
+            <li><b>&larr; &rarr;</b> Move</li>
+            <li><b>&darr;</b> Soft drop</li>
+            <li><b>&uarr; / X</b> Rotate CW</li>
+            <li><b>Z</b> Rotate CCW</li>
+            <li><b>Space</b> Hard drop</li>
+            <li><b>C</b> Hold</li>
+            <li><b>P</b> Pause</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Touch controls (mobile) -->
+    <div class="touch-controls">
+      <button data-action="left" aria-label="Move left">&#9664;</button>
+      <button data-action="right" aria-label="Move right">&#9654;</button>
+      <button data-action="rotate" aria-label="Rotate">&#8635;</button>
+      <button data-action="down" aria-label="Soft drop">&#9660;</button>
+      <button data-action="drop" aria-label="Hard drop">&#10515;</button>
+      <button data-action="hold" aria-label="Hold">H</button>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

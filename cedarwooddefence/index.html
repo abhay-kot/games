@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>Cedarwood Defense — A Backrooms Invasion</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="stage">
+    <canvas id="game" width="960" height="540"></canvas>
+    <!-- HUD containers (filled by Task 6): top = lives/blades/wave, bottom = build menu -->
+    <div id="hud-top"></div>
+    <div id="hud-bottom"></div>
+  </div>
+
+  <!-- Portrait "rotate your iPad" overlay — hidden by default, shown by game.js -->
+  <div id="rotate-overlay" role="alert">
+    <div class="rotate-emoji">&#128260;</div>
+    <h1>Rotate your iPad!</h1>
+    <p>Cedarwood Defense plays best in landscape.</p>
+  </div>
+
+  <!-- Load order is fixed — see plan.md section 5. No modules: must work over file:// on iPad Safari. -->
+  <script src="js/config.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/enemy.js"></script>
+  <script src="js/tower.js"></script>
+  <script src="js/projectile.js"></script>
+  <script src="js/waves.js"></script>
+  <script src="js/family.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/save.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/game.js"></script>
+  <script>CD.boot();</script>
+</body>
+</html>

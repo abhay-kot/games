@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>About the Maker — Games</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👦</text></svg>" />
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    background: #0a0e14;
+    color: #f5f7fa;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 48px 20px 64px;
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .back {
+    display: inline-block;
+    min-height: 56px;
+    line-height: 56px;
+    padding: 0 24px;
+    font-size: 18px;
+    color: #9fb0c3;
+    text-decoration: none;
+    border: 2px solid #2a3548;
+    border-radius: 14px;
+    transition: color 0.15s ease, border-color 0.15s ease;
+  }
+  .back:hover { color: #ffe94a; border-color: #ffe94a; }
+  .card {
+    margin-top: 36px;
+    width: 100%;
+    max-width: 640px;
+    background: #121826;
+    border: 2px solid #2a3548;
+    border-radius: 20px;
+    padding: 44px 36px 40px;
+    text-align: center;
+  }
+  .face { font-size: 96px; line-height: 1; }
+  h1 {
+    margin-top: 18px;
+    font-size: clamp(28px, 5vw, 40px);
+    color: #ffe94a;
+    text-shadow: 0 0 18px rgba(255, 233, 74, 0.45);
+  }
+  .age {
+    margin-top: 6px;
+    font-size: 18px;
+    color: #9fb0c3;
+  }
+  p.bio {
+    margin-top: 24px;
+    font-size: clamp(17px, 2.4vw, 19px);
+    line-height: 1.65;
+    color: #d7e0ea;
+  }
+  .skills {
+    margin-top: 28px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
+  .skill {
+    background: #0a0e14;
+    border: 2px solid #2a3548;
+    border-radius: 999px;
+    padding: 10px 20px;
+    font-size: 16px;
+    color: #ffe94a;
+  }
+  .games {
+    margin-top: 36px;
+    text-align: left;
+  }
+  .games h2 {
+    font-size: 20px;
+    color: #ffffff;
+    margin-bottom: 14px;
+    text-align: center;
+  }
+  a.game-link {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-height: 64px;
+    padding: 8px 20px;
+    margin-bottom: 12px;
+    background: #0a0e14;
+    border: 2px solid #2a3548;
+    border-radius: 16px;
+    text-decoration: none;
+    color: #f5f7fa;
+    font-size: 18px;
+    transition: border-color 0.15s ease, transform 0.15s ease;
+  }
+  a.game-link:hover { border-color: #ffe94a; transform: translateX(6px); }
+  a.game-link .g-emoji { font-size: 32px; }
+  footer {
+    margin-top: 48px;
+    font-size: 14px;
+    color: #5c6b80;
+  }
+</style>
+</head>
+<body>
+  <a class="back" href="/">← Back to games</a>
+
+  <div class="card">
+    <div class="face">👦</div>
+    <h1>Abhay Nandan Kotcharlakota</h1>
+    <div class="age">Age 9 · Game maker</div>
+
+    <p class="bio">
+      Abhay made the games in this arcade with the help of AI. He is learning
+      HTML, CSS and JavaScript — and these games are his way of learning to code
+      new skills, one game at a time. Every bug he fixes and every feature he
+      adds makes him a better programmer. 🚀
+    </p>
+
+    <div class="skills">
+      <span class="skill">🌐 HTML</span>
+      <span class="skill">🎨 CSS</span>
+      <span class="skill">⚡ JavaScript</span>
+      <span class="skill">🤖 Learning with AI</span>
+    </div>
+
+    <div class="games">
+      <h2>Games so far</h2>
+      <a class="game-link" href="tetris/"><span class="g-emoji">🧱</span> Tetris</a>
+      <a class="game-link" href="flappydragon/"><span class="g-emoji">🐉</span> Flapping Dragon</a>
+      <a class="game-link" href="cedarwooddefence/"><span class="g-emoji">🏫</span> Cedarwood Defense</a>
+    </div>
+  </div>
+
+  <footer>Made with 💛 by a 9-year-old game maker — more games coming soon!</footer>
+</body>
+</html>

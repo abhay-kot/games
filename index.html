@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Games</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎮</text></svg>" />
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    background: #0a0e14;
+    color: #f5f7fa;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 48px 20px 64px;
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  h1 {
+    font-size: clamp(36px, 6vw, 56px);
+    letter-spacing: 2px;
+    color: #ffe94a;
+    text-shadow: 0 0 18px rgba(255, 233, 74, 0.45);
+  }
+  .subtitle {
+    margin-top: 10px;
+    font-size: clamp(16px, 2.4vw, 20px);
+    color: #9fb0c3;
+  }
+  .grid {
+    margin-top: 48px;
+    width: 100%;
+    max-width: 1080px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 28px;
+  }
+  a.game-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    background: #121826;
+    border: 2px solid #2a3548;
+    border-radius: 20px;
+    padding: 36px 24px 28px;
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  a.game-card:hover, a.game-card:focus-visible {
+    transform: translateY(-6px);
+    border-color: #ffe94a;
+    box-shadow: 0 10px 30px rgba(255, 233, 74, 0.18);
+    outline: none;
+  }
+  .game-emoji { font-size: 72px; line-height: 1; }
+  .game-title {
+    margin-top: 18px;
+    font-size: 26px;
+    font-weight: 700;
+    color: #ffffff;
+  }
+  .game-desc {
+    margin-top: 10px;
+    font-size: 16px;
+    line-height: 1.45;
+    color: #9fb0c3;
+    flex-grow: 1;
+  }
+  .play-btn {
+    margin-top: 22px;
+    min-height: 56px;
+    padding: 12px 40px;
+    font-size: 18px;
+    font-weight: 700;
+    color: #0a0e14;
+    background: #ffe94a;
+    border: none;
+    border-radius: 14px;
+    box-shadow: 0 4px 0 #b8a51f;
+  }
+  a.game-card:hover .play-btn { background: #fff27a; }
+  footer {
+    margin-top: 56px;
+    font-size: 15px;
+    color: #5c6b80;
+  }
+  footer a {
+    color: #ffe94a;
+    text-decoration: none;
+    padding: 6px 10px;
+  }
+  footer a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+  <h1>🎮 Games</h1>
+  <div class="subtitle">Pick a game and play!</div>
+  <main class="grid" id="game-grid"></main>
+  <footer><a href="about.html">👦 About the maker</a> · Made with 💛 — more games coming soon!</footer>
+
+<script>
+// Add a new game: drop its folder into this directory, then add one line here.
+const GAMES = [
+  { folder: 'tetris',             emoji: '🧱', title: 'Tetris',            desc: 'Stack the falling blocks, clear lines and beat your score!' },
+  { folder: 'flappydragon',       emoji: '🐉', title: 'Flapping Dragon',   desc: 'Tap to flap through the lava spikes. How far can you fly?' },
+  { folder: 'cedarwooddefence',   emoji: '🏫', title: 'Cedarwood Defense', desc: 'Defend CedarWood Elementary from a Backrooms invasion with your family crew!' }
+];
+
+const grid = document.getElementById('game-grid');
+for (const g of GAMES) {
+  const card = document.createElement('a');
+  card.className = 'game-card';
+  card.href = g.folder + '/';
+
+  const emoji = document.createElement('div');
+  emoji.className = 'game-emoji';
+  emoji.textContent = g.emoji;
+
+  const title = document.createElement('div');
+  title.className = 'game-title';
+  title.textContent = g.title;
+
+  const desc = document.createElement('div');
+  desc.className = 'game-desc';
+  desc.textContent = g.desc;
+
+  const btn = document.createElement('span');
+  btn.className = 'play-btn';
+  btn.textContent = '▶ Play';
+
+  card.appendChild(emoji);
+  card.appendChild(title);
+  card.appendChild(desc);
+  card.appendChild(btn);
+  grid.appendChild(card);
+}
+</script>
+</body>
+</html>

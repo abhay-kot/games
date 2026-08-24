@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>Flapping Dragon</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐉</text></svg>" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main id="game-container">
+    <canvas id="game-canvas" width="400" height="600"></canvas>
+
+    <!-- HUD score -->
+    <div id="score-display" class="hidden">0</div>
+
+    <!-- Start screen -->
+    <div id="start-screen" class="overlay">
+      <h1>Flapping Dragon</h1>
+      <p class="hint">
+        Click, tap or press <span class="key">Space</span> / <span class="key">&uarr;</span> to flap<br />
+        Dodge the lava spikes &mdash; don't fall into the lava!
+      </p>
+      <p class="best-line">Best score: <span id="start-best">0</span></p>
+      <button id="start-btn" class="btn">Start Game</button>
+    </div>
+
+    <!-- Game over screen -->
+    <div id="gameover-screen" class="overlay hidden">
+      <h2>Game Over</h2>
+      <div class="score-panel">
+        <div class="score-row"><span>Score</span><span id="final-score">0</span></div>
+        <div class="score-row"><span>Best</span><span id="best-score">0</span></div>
+        <div id="new-best-badge" class="hidden">New Best!</div>
+      </div>
+      <button id="restart-btn" class="btn">Play Again</button>
+    </div>
+  </main>
+
+  <script src="game.js"></script>
+</body>
+</html>
